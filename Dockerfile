@@ -1,5 +1,5 @@
 # 使用 JDK 8 基础镜像
-FROM openjdk:8-jdk-alpine
+FROM eclipse-temurin:8-jre-alpine
 
 # 设置时区（防止日志时间对不上）
 RUN apk add --no-cache tzdata && cp /usr/share/zoneinfo/Asia/Shanghai /etc/localtime && echo "Asia/Shanghai" > /etc/timezone
