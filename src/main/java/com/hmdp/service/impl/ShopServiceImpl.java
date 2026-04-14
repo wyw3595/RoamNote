@@ -12,7 +12,6 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.hmdp.utils.CacheClient;
 import com.hmdp.utils.RedisData;
 import com.hmdp.utils.SystemConstants;
-import org.springframework.aop.ThrowsAdvice;
 import org.springframework.data.geo.*;
 import org.springframework.data.redis.connection.RedisGeoCommands;
 import org.springframework.data.redis.core.StringRedisTemplate;
@@ -29,7 +28,6 @@ import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 import static com.hmdp.utils.RedisConstants.*;
-import static java.lang.Thread.sleep;
 
 /**
  * <p>
@@ -244,6 +242,9 @@ public class ShopServiceImpl extends ServiceImpl<ShopMapper, Shop> implements IS
                     .page(new Page<>(current, SystemConstants.DEFAULT_PAGE_SIZE));
             return Result.ok(page.getRecords());
         }
+        // 计算分页参数
+        int from = (current - 1) * SystemConstants.DEFAULT_PAGE_SIZE;
+        int end = current * SystemConstants.DEFAULT_PAGE_SIZE;
         // 2.按地址坐标查询
         String key = SHOP_GEO_KEY + typeId;
         // 2.1.从redis中查询范围内的商铺ID
@@ -254,15 +255,17 @@ public class ShopServiceImpl extends ServiceImpl<ShopMapper, Shop> implements IS
                         RedisGeoCommands.GeoRadiusCommandArgs.newGeoRadiusArgs()
                                 .includeDistance()
                                 .includeCoordinates()
-                                .sortAscending());
+                                .sortAscending().limit(end));
 
         // 2.2.解析结果，获取店铺ID列表
-        if (results == null || results.getContent().isEmpty()) {
+        if (results == null || results.getContent().size()<= from) {
             return Result.ok(Collections.emptyList());
         }
 
+
+
         List<Long> shopIds = results.getContent().stream()
-                .map(result -> Long.parseLong(result.getContent().getName()))
+                .map(result -> Long.parseLong(result.getContent().getName())).skip(from)
                 .collect(Collectors.toList());
 
         // 2.3.根据ID列表查询店铺信息
