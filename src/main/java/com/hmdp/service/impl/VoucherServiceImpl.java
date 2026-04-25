@@ -23,8 +23,8 @@ import org.springframework.data.redis.core.script.DefaultRedisScript;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.annotation.PostConstruct;
-import javax.annotation.Resource;
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.Resource;
 import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.Collections;
@@ -148,7 +148,7 @@ public class VoucherServiceImpl extends ServiceImpl<VoucherMapper, Voucher> impl
         // 4.2.获取用户ID
         Long userId = UserHolder.getUser().getId();
             // 4.3.查询用户是否购买过
-            Integer count = voucherOrderService.query()
+            Long count = voucherOrderService.query()
                     .eq("user_id", userId)
                     .eq("voucher_id", voucherId)
                     .count();

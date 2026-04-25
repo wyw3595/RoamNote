@@ -4,7 +4,7 @@ import cn.hutool.core.lang.UUID;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.redis.core.StringRedisTemplate;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.util.concurrent.TimeUnit;
 
 public class SimpleRedisLock implements ILock{
