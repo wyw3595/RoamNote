@@ -3,7 +3,7 @@ server:
 
 spring:
   application:
-    name: hmdp
+    name: convershop-ai
 
   # ========== 数据库配置（已修正驱动类） ==========
   datasource:
@@ -25,26 +25,43 @@ spring:
   jackson:
     default-property-inclusion: non_null
 
-  # ========== Spring AI 配置（DeepSeek） ==========
-  ai:
-    openai:
-      api-key: ${DEEPSEEK_API_KEY}                # 从环境变量读取，安全！
-      base-url: https://api.deepseek.com          # 指向 DeepSeek 接口
-      chat:
-        options:
-          model: deepseek-chat                    # DeepSeek 对话模型
-          temperature: 0.7
   data:
     redis:
       host: localhost
       port: 6379
       password: 123456
 
+# ========== LangChain4j 配置（DeepSeek） ==========
+langchain4j:
+  open-ai:
+    api-key: sk-d3a06f1b7cec46d3935b792a0bb428ba
+    base-url: https://api.deepseek.com
+    chat-model:
+      model-name: deepseek-chat
+      temperature: 0.7
+      log-requests: false
+      log-responses: false
+    streaming-chat-model:
+      model-name: deepseek-chat
+      temperature: 0.7
+      log-requests: false
+      log-responses: false
+
 # ========== MyBatis-Plus ==========
 mybatis-plus:
-  type-aliases-package: com.hmdp.entity
+  type-aliases-package: com.convershop.ai.entity
 
 # ========== 日志 ==========
 logging:
   level:
-    com.hmdp: debug
+    com.convershop.ai: debug
+
+# 暴露 metrics 端点
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics   # 至少包含 metrics
+  endpoint:
+    health:
+      show-details: always               # 可选，方便看详情

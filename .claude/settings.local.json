@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Select-String -Pattern \"\\\\.java$\")",
+      "WebSearch",
+      "WebFetch(domain:docs.langchain4j.dev)",
+      "Bash(Remove-Item *)",
+      "Bash(jar -tf langchain4j-core-1.0.0-beta2.jar)",
+      "Bash(findstr \"TokenStream\")",
+      "Bash(javap *)",
+      "Bash(jar -tf \"C:\\\\Users\\\\韦裕伟\\\\.m2\\\\repository\\\\dev\\\\langchain4j\\\\langchain4j\\\\1.0.0-beta2\\\\langchain4j-1.0.0-beta2.jar\")",
+      "Bash(findstr \"ChatMemory\")",
+      "Bash(findstr \"AiService\")",
+      "Bash(findstr \"SystemMessage\\\\|UserMessage\\\\|MemoryId\")",
+      "Bash(mvn clean *)",
+      "Bash(mvn dependency:tree)",
+      "Bash(java *)",
+      "Bash(mvn compile *)",
+      "Bash(dir *)",
+      "Bash(mvn spring-boot:run)",
+      "Bash(npm run *)",
+      "Bash(Start-Sleep *)",
+      "Bash(jar -tf \"C:\\\\Users\\\\韦裕伟\\\\.m2\\\\repository\\\\dev\\\\langchain4j\\\\langchain4j-open-ai\\\\1.0.0-beta2\\\\langchain4j-open-ai-1.0.0-beta2.jar\")",
+      "Bash(findstr \"AutoConfig\")",
+      "Bash(jar -tf \"C:\\\\Users\\\\韦裕伟\\\\.m2\\\\repository\\\\dev\\\\langchain4j\\\\langchain4j-open-ai-spring-boot-starter\\\\1.0.0-beta2\\\\langchain4j-open-ai-spring-boot-starter-1.0.0-beta2.jar\")",
+      "Bash(findstr \"imports\")",
+      "Bash(findstr \"Conditional\\\\|ChatModel\\\\|Bean\\\\|Model\")",
+      "Bash(curl *)",
+      "Bash(netstat -ano)",
+      "Bash(findstr \"8081\")",
+      "Bash(findstr \"3000\")",
+      "Bash(taskkill -PID 12204 -F)",
+      "Bash(taskkill -PID 41720 -F)",
+      "Bash(findstr \":3000\")",
+      "Bash(taskkill *)",
+      "Bash(rm -f \"D:\\\\develop\\\\heimadp\\\\hm-dianping\\\\.git\\\\index.lock\")"
+    ],
+    "additionalDirectories": [
+      "D:\\develop\\heimadp\\hm-dianping\\.git"
+    ]
+  }
+}
