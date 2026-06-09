@@ -17,4 +17,7 @@ public interface IFollowService extends IService<Follow> {
     Result isFollow(Long id);
 
     Result common(Long id);
+
+    /** 推荐关注 —— 你关注的人也关注了谁 */
+    Result suggest(Integer limit);
 }

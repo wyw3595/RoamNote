@@ -1,32 +1,23 @@
 package com.convershop.ai.service.impl;
 
-import cn.hutool.json.JSON;
 import cn.hutool.json.JSONUtil;
 import com.convershop.ai.entity.ShopType;
 import com.convershop.ai.mapper.ShopTypeMapper;
 import com.convershop.ai.service.IShopTypeService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 
-import jakarta.annotation.Resource;
 import java.util.List;
 
 import static com.convershop.ai.utils.RedisConstants.CACHE_SHOP_TYPE_KEY;
 
-/**
- * <p>
- *  服务实现类
- * </p>
- *
- */
 @Service
+@RequiredArgsConstructor
 public class ShopTypeServiceImpl extends ServiceImpl<ShopTypeMapper, ShopType> implements IShopTypeService {
 
-    @Resource
-    private ShopTypeMapper shopTypeMapper;
-    @Resource
-    private StringRedisTemplate stringRedisTemplate;
+    private final StringRedisTemplate stringRedisTemplate;
 
     @Override
     public List<ShopType> queryTypeList() {

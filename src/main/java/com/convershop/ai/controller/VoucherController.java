@@ -4,9 +4,9 @@ package com.convershop.ai.controller;
 import com.convershop.ai.dto.Result;
 import com.convershop.ai.entity.Voucher;
 import com.convershop.ai.service.IVoucherService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
-
-import jakarta.annotation.Resource;
 
 /**
  * <p>
@@ -16,10 +16,10 @@ import jakarta.annotation.Resource;
  */
 @RestController
 @RequestMapping("/voucher")
+@RequiredArgsConstructor
 public class VoucherController {
 
-    @Resource
-    private IVoucherService voucherService;
+    private final IVoucherService voucherService;
 
     /**
      * 查询所有可用优惠券
@@ -35,7 +35,7 @@ public class VoucherController {
      * @return 优惠券id
      */
     @PostMapping
-    public Result addVoucher(@RequestBody Voucher voucher) {
+    public Result addVoucher(@Valid @RequestBody Voucher voucher) {
         voucherService.save(voucher);
         return Result.ok(voucher.getId());
     }
@@ -46,7 +46,7 @@ public class VoucherController {
      * @return 优惠券id
      */
     @PostMapping("seckill")
-    public Result addSeckillVoucher(@RequestBody Voucher voucher) {
+    public Result addSeckillVoucher(@Valid @RequestBody Voucher voucher) {
         voucherService.addSeckillVoucher(voucher);
         return Result.ok(voucher.getId());
     }

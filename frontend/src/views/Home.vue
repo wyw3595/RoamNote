@@ -2,7 +2,7 @@
   <div class="home">
     <div class="page-header">
       <h2>👋 欢迎回来</h2>
-      <p>Convershop-AI · 智能生活服务平台</p>
+      <p>漫记 RoamNote · 发现美好生活</p>
     </div>
 
     <div class="stats-grid">

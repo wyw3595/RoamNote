@@ -4,6 +4,8 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
@@ -34,11 +36,13 @@ public class Shop implements Serializable {
     /**
      * 商铺名称
      */
+    @NotBlank(message = "商铺名称不能为空")
     private String name;
 
     /**
      * 商铺类型的id
      */
+    @NotNull(message = "商铺类型不能为空")
     private Long typeId;
 
     /**

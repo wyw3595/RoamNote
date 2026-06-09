@@ -1,0 +1,16 @@
+- main [ref=e35]:
+  - generic [ref=e169]:
+    - generic [ref=e170]:
+      - heading "Convershop" [level=1] [ref=e171]
+      - paragraph [ref=e172]: 内容社区 · 发现美好生活
+    - generic [ref=e173]:
+      - generic [ref=e174]:
+        - generic [ref=e175]: 手机号
+        - textbox "请输入手机号" [ref=e176]
+      - generic [ref=e177]:
+        - generic [ref=e178]: 验证码
+        - generic [ref=e179]:
+          - textbox "6位验证码" [ref=e180]
+          - button "获取验证码" [disabled] [ref=e181] [cursor=pointer]
+      - button "登录" [disabled] [ref=e182]
+      - generic [ref=e183]: 未注册手机号自动创建账号 · 演示环境验证码打印在服务端控制台

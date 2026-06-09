@@ -1,6 +1,6 @@
 @echo off
 echo ========================================
-echo   Convershop-AI Frontend Dev Server
+echo   漫记 RoamNote Frontend Dev Server
 echo ========================================
 echo.
 cd /d "%~dp0"

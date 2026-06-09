@@ -6,7 +6,7 @@ import com.convershop.ai.entity.Voucher;
 import com.convershop.ai.service.ISeckillVoucherService;
 import com.convershop.ai.service.IShopService;
 import com.convershop.ai.service.IVoucherService;
-import jakarta.annotation.Resource;
+import lombok.RequiredArgsConstructor;
 import dev.langchain4j.agent.tool.Tool;
 import org.springframework.stereotype.Component;
 
@@ -14,13 +14,11 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Component
+@RequiredArgsConstructor
 public class VoucherTools {
-    @Resource
-    private IVoucherService voucherService;
-    @Resource
-    private ISeckillVoucherService seckillVoucherService;
-    @Resource
-    private IShopService shopService;
+    private final IVoucherService voucherService;
+    private final ISeckillVoucherService seckillVoucherService;
+    private final IShopService shopService;
     @Tool("查询当前生效的优惠券信息包括以其对应的店铺信息")
     public String queryVoucher() {
         List<SeckillVoucher> list = seckillVoucherService.query()

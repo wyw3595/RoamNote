@@ -1,0 +1,138 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5] [cursor=pointer]:
+      - heading "Convershop" [level=1] [ref=e6]
+      - generic [ref=e7]: 内容社区
+    - navigation [ref=e8]:
+      - link "🏠 发现" [ref=e9] [cursor=pointer]:
+        - /url: "#/"
+        - generic [ref=e10]: 🏠
+        - text: 发现
+      - link "🔍 搜索" [ref=e11] [cursor=pointer]:
+        - /url: "#/search"
+        - generic [ref=e12]: 🔍
+        - text: 搜索
+      - generic [ref=e13]: 内容
+      - link "👥 关注" [ref=e14] [cursor=pointer]:
+        - /url: "#/?tab=follow"
+        - generic [ref=e15]: 👥
+        - text: 关注
+      - link "✨ 推荐" [ref=e16] [cursor=pointer]:
+        - /url: "#/?tab=recommend"
+        - generic [ref=e17]: ✨
+        - text: 推荐
+      - button "✏️ 写笔记" [ref=e18] [cursor=pointer]:
+        - generic [ref=e19]: ✏️
+        - text: 写笔记
+      - link "📁 收藏" [ref=e20] [cursor=pointer]:
+        - /url: "#/collections"
+        - generic [ref=e21]: 📁
+        - text: 收藏
+      - link "🔔 通知" [ref=e22] [cursor=pointer]:
+        - /url: "#/notification"
+        - generic [ref=e23]: 🔔
+        - text: 通知
+      - generic [ref=e24]: 更多
+      - link "🏪 店铺" [ref=e25] [cursor=pointer]:
+        - /url: "#/shops"
+        - generic [ref=e26]: 🏪
+        - text: 店铺
+      - link "🎫 优惠券" [ref=e27] [cursor=pointer]:
+        - /url: "#/vouchers"
+        - generic [ref=e28]: 🎫
+        - text: 优惠券
+      - link "🤖 AI 助手" [ref=e29] [cursor=pointer]:
+        - /url: "#/chat"
+        - generic [ref=e30]: 🤖
+        - text: AI 助手
+    - generic [ref=e32] [cursor=pointer]:
+      - generic [ref=e33]: 👤
+      - generic [ref=e34]: 登录
+  - main [ref=e35]:
+    - generic [ref=e36]:
+      - generic [ref=e37]:
+        - button "🔥 热门" [ref=e38] [cursor=pointer]
+        - button "✨ 推荐" [ref=e39] [cursor=pointer]
+        - button "👥 关注" [ref=e40] [cursor=pointer]
+      - generic [ref=e41]:
+        - generic [ref=e42] [cursor=pointer]: "# 大理攻略"
+        - generic [ref=e43] [cursor=pointer]: "# 杭州美食"
+        - generic [ref=e44] [cursor=pointer]: "# 极简穿搭"
+        - generic [ref=e45] [cursor=pointer]: "# OOTD"
+        - generic [ref=e46] [cursor=pointer]: "# ??"
+        - generic [ref=e47] [cursor=pointer]: "# ????"
+      - generic [ref=e48]:
+        - generic [ref=e49] [cursor=pointer]: 👗 穿搭
+        - generic [ref=e50] [cursor=pointer]: 🍜 美食
+        - generic [ref=e51] [cursor=pointer]: ✈️ 旅行
+        - generic [ref=e52] [cursor=pointer]: 💄 美妆
+        - generic [ref=e53] [cursor=pointer]: 🏠 家居
+        - generic [ref=e54] [cursor=pointer]: 💪 健身
+        - generic [ref=e55] [cursor=pointer]: 📚 读书
+        - generic [ref=e56] [cursor=pointer]: 📷 摄影
+        - generic [ref=e57] [cursor=pointer]: 💻 科技
+        - generic [ref=e58] [cursor=pointer]: 🐱 宠物
+      - generic [ref=e59]:
+        - generic [ref=e60]:
+          - generic [ref=e61] [cursor=pointer]:
+            - img [ref=e63]
+            - generic [ref=e64]:
+              - heading "#萌宠日常# 养了一只布偶猫，每天都在被治愈" [level=3] [ref=e65]
+              - paragraph [ref=e66]: 三个月前接了一只布偶回家，彻底沦陷了。萌宠日常 布偶猫 每天早上用爪子拍拍我的脸叫起床，下班回家就在门口等我。养猫真的太太太治愈了！
+              - generic [ref=e70]: ❤️ 890
+          - generic [ref=e71] [cursor=pointer]:
+            - img [ref=e73]
+            - generic [ref=e74]:
+              - heading "#旅行日记# 大理三日游攻略，人均1500" [level=3] [ref=e75]
+              - paragraph [ref=e76]: "刚从大理回来，整理了超详细的三日游攻略！旅行日记 大理攻略 Day1: 古城+洱海骑行 Day2: 苍山索道+寂照庵 Day3: 喜洲古镇+双廊。住宿推荐古城附…"
+              - generic [ref=e80]: ❤️ 512
+          - generic [ref=e81] [cursor=pointer]:
+            - img [ref=e83]
+            - generic [ref=e84]:
+              - heading "#家居灵感# 10㎡小卧室改造，收纳翻倍" [level=3] [ref=e85]
+              - paragraph [ref=e86]: 10平米的卧室怎么收纳？家居灵感 小户型 床下抽屉+墙上置物架+门后挂钩，收纳空间直接翻倍！而且整体风格是日式简约风，超级治愈。
+              - generic [ref=e90]: ❤️ 345
+          - generic [ref=e91] [cursor=pointer]:
+            - img [ref=e93]
+            - generic [ref=e94]:
+              - heading "#杭州美食# 西湖边的宝藏面馆，一碗不到20块" [level=3] [ref=e95]
+              - paragraph [ref=e96]: 在西湖边发现一家本地人扎堆的面馆！片儿川12块一碗，料超足！杭州美食 面馆推荐 老板是杭州本地人，做了30年的面，汤头浓郁，面条劲道，每次去都要排队。
+              - generic [ref=e100]: ❤️ 256
+          - generic [ref=e101] [cursor=pointer]:
+            - img [ref=e103]
+            - generic [ref=e104]:
+              - heading "#早春穿搭# 2025春季流行色：薄荷曼波" [level=3] [ref=e105]
+              - paragraph [ref=e106]: 今年春天最火的颜色——薄荷曼波绿！早春穿搭 色彩趋势 这个颜色真的太显白了，搭配白色或者米色单品超好看。HM和ZARA都出了很多这个色系的单品，平价又时髦！
+              - generic [ref=e110]: ❤️ 201
+        - generic [ref=e111]:
+          - generic [ref=e112] [cursor=pointer]:
+            - img [ref=e114]
+            - generic [ref=e115]:
+              - heading "#健身打卡# 坚持跳绳一个月的变化" [level=3] [ref=e116]
+              - paragraph [ref=e117]: 每天跳绳1000个，一个月后体重掉了4kg！健身打卡 跳绳减肥 配合控制饮食，腰围从72减到65，效果太明显了！分享我的跳绳计划和饮食搭配。
+              - generic [ref=e121]: ❤️ 678
+          - generic [ref=e122] [cursor=pointer]:
+            - img [ref=e124]
+            - generic [ref=e125]:
+              - heading "#摄影日常# 用手机拍出胶片感照片" [level=3] [ref=e126]
+              - paragraph [ref=e127]: 不需要昂贵的器材！手机也能拍出胶片质感。摄影日常 手机摄影 关键三点：降低曝光、加颗粒感、调暖色调。附上我的调色参数，一键出片！
+              - generic [ref=e131]: ❤️ 456
+          - generic [ref=e132] [cursor=pointer]:
+            - img [ref=e134]
+            - generic [ref=e135]:
+              - heading "#川菜探店# 重庆解放碑旁的神仙火锅" [level=3] [ref=e136]
+              - paragraph [ref=e137]: 来重庆出差，本地人推荐的火锅店。川菜探店 重庆火锅 毛肚新鲜到尖叫，鸭血嫩得像豆腐，关键是锅底用的老油，越煮越香。人均80吃到撑！
+              - generic [ref=e141]: ❤️ 345
+          - generic [ref=e142] [cursor=pointer]:
+            - img [ref=e144]
+            - generic [ref=e145]:
+              - heading "#读书笔记# 《局外人》——存在主义的荒诞" [level=3] [ref=e146]
+              - paragraph [ref=e147]: 加缪的《局外人》读完了，震撼。读书笔记 加缪 主人公默尔索对一切都无所谓的态度，反而让他获得了某种真实的自由。存在主义的核心：世界是荒诞的，但我们可以选择如何面…
+              - generic [ref=e151]: ❤️ 234
+          - generic [ref=e152] [cursor=pointer]:
+            - img [ref=e154]
+            - generic [ref=e155]:
+              - heading "#数码好物# 2025年最值得买的蓝牙耳机" [level=3] [ref=e156]
+              - paragraph [ref=e157]: 试了十几款蓝牙耳机，选出这5款性价比最高的！数码好物 蓝牙耳机 从100到1000全价位覆盖，降噪、音质、续航全面对比。预算500以内推荐倍思Bowie EX，…
+              - generic [ref=e161]: ❤️ 189
+      - button "加载更多" [ref=e163] [cursor=pointer]

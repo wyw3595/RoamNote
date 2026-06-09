@@ -1,0 +1,69 @@
+- generic [ref=e3]:
+  - complementary [ref=e184]:
+    - generic [ref=e185] [cursor=pointer]:
+      - heading "Convershop" [level=1] [ref=e186]
+      - generic [ref=e187]: 内容社区
+    - navigation [ref=e188]:
+      - link "🏠 发现" [ref=e189] [cursor=pointer]:
+        - /url: "#/"
+        - generic [ref=e190]: 🏠
+        - text: 发现
+      - link "🔍 搜索" [ref=e191] [cursor=pointer]:
+        - /url: "#/search"
+        - generic [ref=e192]: 🔍
+        - text: 搜索
+      - generic [ref=e193]: 内容
+      - link "👥 关注" [ref=e194] [cursor=pointer]:
+        - /url: "#/?tab=follow"
+        - generic [ref=e195]: 👥
+        - text: 关注
+      - link "✨ 推荐" [ref=e196] [cursor=pointer]:
+        - /url: "#/?tab=recommend"
+        - generic [ref=e197]: ✨
+        - text: 推荐
+      - button "✏️ 写笔记" [ref=e198] [cursor=pointer]:
+        - generic [ref=e199]: ✏️
+        - text: 写笔记
+      - link "📁 收藏" [ref=e200] [cursor=pointer]:
+        - /url: "#/collections"
+        - generic [ref=e201]: 📁
+        - text: 收藏
+      - link "🔔 通知" [ref=e202] [cursor=pointer]:
+        - /url: "#/notification"
+        - generic [ref=e203]: 🔔
+        - text: 通知
+      - generic [ref=e204]: 更多
+      - link "🏪 店铺" [ref=e205] [cursor=pointer]:
+        - /url: "#/shops"
+        - generic [ref=e206]: 🏪
+        - text: 店铺
+      - link "🎫 优惠券" [ref=e207] [cursor=pointer]:
+        - /url: "#/vouchers"
+        - generic [ref=e208]: 🎫
+        - text: 优惠券
+      - link "🤖 AI 助手" [ref=e209] [cursor=pointer]:
+        - /url: "#/chat"
+        - generic [ref=e210]: 🤖
+        - text: AI 助手
+    - generic [ref=e212] [cursor=pointer]:
+      - generic [ref=e213]: 👤
+      - generic [ref=e214]: 登录
+  - main [ref=e35]:
+    - generic [ref=e215]:
+      - generic [ref=e216]:
+        - heading "📁 我的收藏" [level=2] [ref=e217]
+        - paragraph [ref=e218]: 1 个收藏夹
+      - generic [ref=e219]:
+        - textbox "新建收藏夹..." [ref=e220]
+        - button "创建" [disabled] [ref=e221]
+      - generic [ref=e223] [cursor=pointer]:
+        - generic [ref=e225]: 默
+        - generic [ref=e226]:
+          - heading "默认收藏夹" [level=4] [ref=e227]
+          - paragraph [ref=e228]: 2 条笔记
+        - button "✕" [ref=e229]
+      - generic [ref=e231]:
+        - generic [ref=e232]:
+          - heading "📁 默认收藏夹" [level=3] [ref=e233]
+          - button "✕" [ref=e234] [cursor=pointer]
+        - paragraph [ref=e236]: 收藏夹为空

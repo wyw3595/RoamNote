@@ -1,24 +1,36 @@
 package com.convershop.ai.utils;
 
 import cn.hutool.core.lang.UUID;
-import org.springframework.data.annotation.Id;
 import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.data.redis.core.script.DefaultRedisScript;
 
-import jakarta.annotation.Resource;
+import java.util.Collections;
 import java.util.concurrent.TimeUnit;
 
-public class SimpleRedisLock implements ILock{
-    @Resource
+public class SimpleRedisLock implements ILock {
     private StringRedisTemplate stringRedisTemplate;
     private static final String KEY_PREFIX = "lock:";
-    private static final String ID_PREFIX = UUID.randomUUID().toString()+"-";
+    private static final String ID_PREFIX = UUID.randomUUID().toString() + "-";
+    private String name;
+
+    private static final DefaultRedisScript<Long> UNLOCK_SCRIPT;
+
+    static {
+        UNLOCK_SCRIPT = new DefaultRedisScript<>();
+        UNLOCK_SCRIPT.setScriptText("""
+                if redis.call('GET', KEYS[1]) == ARGV[1] then
+                    return redis.call('DEL', KEYS[1])
+                else
+                    return 0
+                end
+                """);
+        UNLOCK_SCRIPT.setResultType(Long.class);
+    }
 
     public SimpleRedisLock(StringRedisTemplate stringRedisTemplate, String name) {
         this.stringRedisTemplate = stringRedisTemplate;
         this.name = name;
     }
-
-    private String name;
     @Override
     public boolean tryLock(Long timeoutSec) {
         String id = ID_PREFIX + Thread.currentThread().getId();
@@ -28,11 +40,9 @@ public class SimpleRedisLock implements ILock{
 
     @Override
     public void unLock() {
-        // 获取当前线程的id
-        String threadId =ID_PREFIX+Thread.currentThread().getId();
-        String id = stringRedisTemplate.opsForValue().get( KEY_PREFIX + name);
-        if (threadId.equals(id)){
-            stringRedisTemplate.delete(KEY_PREFIX + name);
-        }
+        String threadId = ID_PREFIX + Thread.currentThread().getId();
+        stringRedisTemplate.execute(UNLOCK_SCRIPT,
+                Collections.singletonList(KEY_PREFIX + name),
+                threadId);
     }
 }

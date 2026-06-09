@@ -11,7 +11,7 @@
           <img class="user-card-avatar" :src="userInfo.icon || defaultAvatar" />
           <div class="user-card-info">
             <h3>{{ userInfo.nickName || '未登录' }}</h3>
-            <p>Convershop-AI 用户</p>
+            <p>漫记用户</p>
           </div>
         </div>
         <div class="user-card-stats">

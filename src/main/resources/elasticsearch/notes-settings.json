@@ -1,0 +1,16 @@
+{
+  "index": {
+    "number_of_shards": 1,
+    "number_of_replicas": 0
+  },
+  "analysis": {
+    "analyzer": {
+      "ik_smart": {
+        "type": "ik_smart"
+      },
+      "ik_max_word": {
+        "type": "ik_max_word"
+      }
+    }
+  }
+}

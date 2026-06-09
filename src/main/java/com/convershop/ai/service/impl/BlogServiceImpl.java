@@ -2,6 +2,7 @@ package com.convershop.ai.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.util.StrUtil;
+import com.convershop.ai.dto.BlogLikeMessage;
 import com.convershop.ai.dto.Result;
 import com.convershop.ai.dto.ScrollResult;
 import com.convershop.ai.dto.UserDTO;
@@ -12,8 +13,13 @@ import com.convershop.ai.mapper.BlogMapper;
 import com.convershop.ai.service.IBlogService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.convershop.ai.service.IFollowService;
+import com.convershop.ai.utils.RocketMQConstants;
 import com.convershop.ai.utils.UserHolder;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.rocketmq.client.producer.SendCallback;
+import org.apache.rocketmq.client.producer.SendResult;
+import org.apache.rocketmq.spring.core.RocketMQTemplate;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.ZSetOperations;
 import org.springframework.stereotype.Service;
@@ -21,8 +27,8 @@ import org.springframework.stereotype.Service;
 import java.util.*;
 import java.util.stream.Collectors;
 
-import static com.convershop.ai.utils.RedisConstants.BLOG_LIKED_KEY;
-import static com.convershop.ai.utils.RedisConstants.FEED_KEY;
+import static com.convershop.ai.utils.RedisConstants.*;
+import static com.convershop.ai.utils.RocketMQConstants.BLOG_LIKE_TOPIC;
 
 /**
  * <p>
@@ -30,6 +36,7 @@ import static com.convershop.ai.utils.RedisConstants.FEED_KEY;
  * </p>
  *
  */
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class BlogServiceImpl extends ServiceImpl<BlogMapper, Blog> implements IBlogService {
@@ -37,6 +44,8 @@ public class BlogServiceImpl extends ServiceImpl<BlogMapper, Blog> implements IB
     private final UserServiceImpl userService;
     private final StringRedisTemplate stringRedisTemplate;
     private final IFollowService followService;
+    @org.springframework.beans.factory.annotation.Qualifier("rocketMQTemplate")
+    private final RocketMQTemplate rocketMQTemplate;
     @Override
     public Result queryBlogById(Long id) {
         // 1.根据id查询店铺文章信息
@@ -66,25 +75,41 @@ public class BlogServiceImpl extends ServiceImpl<BlogMapper, Blog> implements IB
         Long userID = UserHolder.getUser().getId();
         // 2.判断当前登录用户是否已经点赞
         String key = BLOG_LIKED_KEY + id;
-       // Boolean member = stringRedisTemplate.opsForSet().isMember(key, userID.toString());
         Double score = stringRedisTemplate.opsForZSet().score(key, userID.toString());
-        if (score != null){
-            // 3.1.用户已点赞取消点赞
-           // stringRedisTemplate.opsForSet().remove(key, userID.toString());
+        if (score != null) {
+            // 3.1.用户已点赞，取消点赞：Redis 即时 + DB 直接落库 + MQ 异步
             stringRedisTemplate.opsForZSet().remove(key, userID.toString());
-            return Result.ok(update()
-                    .setSql("liked = CASE WHEN liked > 0 THEN liked - 1 ELSE 0 END")
-                    .eq("id", id)
-                    .update());
-        }
-        else {
-            // 3.2.用户未点赞点赞
-           // stringRedisTemplate.opsForSet().add(key, userID.toString());
-            stringRedisTemplate.opsForZSet().add(key,userID.toString(),System.currentTimeMillis());
-            return Result.ok(update()
-                    .setSql("liked = liked + 1")
-                    .eq("id", id)
-                    .update());
+            update().setSql("liked = CASE WHEN liked > 0 THEN liked - 1 ELSE 0 END").eq("id", id).update();
+            String uuid = UUID.randomUUID().toString();
+            BlogLikeMessage msg = new BlogLikeMessage(id, userID, false, uuid);
+            rocketMQTemplate.asyncSend(BLOG_LIKE_TOPIC, msg, new SendCallback() {
+                @Override
+                public void onSuccess(SendResult result) {
+                    log.debug("取消点赞 MQ 成功: blogId={}", id);
+                }
+                @Override
+                public void onException(Throwable e) {
+                    log.error("取消点赞 MQ 失败: blogId={}", id, e);
+                }
+            });
+            return Result.ok();
+        } else {
+            // 3.2.用户未点赞，点赞：Redis 即时 + DB 直接落库 + MQ 异步
+            stringRedisTemplate.opsForZSet().add(key, userID.toString(), System.currentTimeMillis());
+            update().setSql("liked = liked + 1").eq("id", id).update();
+            String uuid = UUID.randomUUID().toString();
+            BlogLikeMessage msg = new BlogLikeMessage(id, userID, true, uuid);
+            rocketMQTemplate.asyncSend(BLOG_LIKE_TOPIC, msg, new SendCallback() {
+                @Override
+                public void onSuccess(SendResult result) {
+                    log.debug("点赞 MQ 成功: blogId={}", id);
+                }
+                @Override
+                public void onException(Throwable e) {
+                    log.error("点赞 MQ 失败: blogId={}", id, e);
+                }
+            });
+            return Result.ok();
         }
 
 

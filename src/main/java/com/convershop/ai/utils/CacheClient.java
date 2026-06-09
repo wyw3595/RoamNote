@@ -1,30 +1,51 @@
 package com.convershop.ai.utils;
 
+import cn.hutool.core.lang.UUID;
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.json.JSONObject;
 import cn.hutool.json.JSONUtil;
-import com.convershop.ai.entity.Shop;
+import com.convershop.ai.dto.CacheInvalidateMessage;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.rocketmq.spring.core.RocketMQTemplate;
 import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.data.redis.core.script.DefaultRedisScript;
 import org.springframework.stereotype.Component;
 
-import jakarta.annotation.Resource;
 import java.time.LocalDateTime;
+import java.util.Collections;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Function;
 
 import static com.convershop.ai.utils.RedisConstants.*;
+import static com.convershop.ai.utils.RocketMQConstants.CACHE_INVALIDATE_TOPIC;
 
 @Slf4j
 @Component
 @RequiredArgsConstructor
 public class CacheClient {
     private final StringRedisTemplate stringRedisTemplate;
+    @org.springframework.beans.factory.annotation.Qualifier("rocketMQTemplate")
+    private final RocketMQTemplate rocketMQTemplate;
 
     private static final ExecutorService executor = Executors.newFixedThreadPool(10);
+    private static final String LOCK_ID_PREFIX = UUID.randomUUID().toString() + "-";
+
+    private static final DefaultRedisScript<Long> UNLOCK_SCRIPT;
+
+    static {
+        UNLOCK_SCRIPT = new DefaultRedisScript<>();
+        UNLOCK_SCRIPT.setScriptText("""
+                if redis.call('GET', KEYS[1]) == ARGV[1] then
+                    return redis.call('DEL', KEYS[1])
+                else
+                    return 0
+                end
+                """);
+        UNLOCK_SCRIPT.setResultType(Long.class);
+    }
     public void set(String key, Object value, Long time, TimeUnit unit){
         stringRedisTemplate.opsForValue().set(key, JSONUtil.toJsonStr(value), time, unit);
     }
@@ -81,8 +102,8 @@ public class CacheClient {
             return r;
         }
         // 5.2.过期，缓存重建
-        // 5.3.获取锁
-        String lock = LOCK_SHOP_KEY + id;
+        // 5.3.获取锁（从 keyPrefix 推导: cache:shop: → lock:shop:）
+        String lock = keyPrefix.replace("cache:", "lock:") + id;
         boolean isLock = tryLock(lock);
         if (isLock) {
             // 再次查询redis判断是否过期
@@ -116,12 +137,33 @@ public class CacheClient {
 
         return r;
     }
-    private boolean tryLock(String key) {
-        Boolean flag = stringRedisTemplate.opsForValue().setIfAbsent(key, "1",LOCK_SHOP_TTL, TimeUnit.SECONDS);
-        return flag != null && flag;
+    /**
+     * 异步失效缓存：通过 RocketMQ 发送消息给 CacheInvalidateConsumer
+     */
+    public void invalidate(String key) {
+        try {
+            rocketMQTemplate.syncSend(CACHE_INVALIDATE_TOPIC, new CacheInvalidateMessage(key));
+        } catch (Exception e) {
+            // RocketMQ 发送失败兜底：直接删除缓存
+            log.warn("缓存失效消息发送失败，降级为直接删除: key={}", key, e);
+            stringRedisTemplate.delete(key);
+        }
     }
+
+    private String getLockId() {
+        return LOCK_ID_PREFIX + Thread.currentThread().getId();
+    }
+
+    private boolean tryLock(String key) {
+        Boolean flag = stringRedisTemplate.opsForValue()
+                .setIfAbsent(key, getLockId(), LOCK_SHOP_TTL, TimeUnit.SECONDS);
+        return Boolean.TRUE.equals(flag);
+    }
+
     private void unLock(String key) {
-        stringRedisTemplate.delete(key);
+        stringRedisTemplate.execute(UNLOCK_SCRIPT,
+                Collections.singletonList(key),
+                getLockId());
     }
 
 }

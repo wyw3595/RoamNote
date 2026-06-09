@@ -1,0 +1,76 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5] [cursor=pointer]:
+      - heading "Convershop" [level=1] [ref=e6]
+      - generic [ref=e7]: 内容社区
+    - navigation [ref=e8]:
+      - link "🏠 发现" [ref=e9] [cursor=pointer]:
+        - /url: "#/"
+        - generic [ref=e10]: 🏠
+        - text: 发现
+      - link "🔍 搜索" [ref=e11] [cursor=pointer]:
+        - /url: "#/search"
+        - generic [ref=e12]: 🔍
+        - text: 搜索
+      - generic [ref=e13]: 内容
+      - link "👥 关注" [ref=e14] [cursor=pointer]:
+        - /url: "#/?tab=follow"
+        - generic [ref=e15]: 👥
+        - text: 关注
+      - link "✨ 推荐" [ref=e16] [cursor=pointer]:
+        - /url: "#/?tab=recommend"
+        - generic [ref=e17]: ✨
+        - text: 推荐
+      - button "✏️ 写笔记" [ref=e18] [cursor=pointer]:
+        - generic [ref=e19]: ✏️
+        - text: 写笔记
+      - link "📁 收藏" [ref=e20] [cursor=pointer]:
+        - /url: "#/collections"
+        - generic [ref=e21]: 📁
+        - text: 收藏
+      - link "🔔 通知" [ref=e22] [cursor=pointer]:
+        - /url: "#/notification"
+        - generic [ref=e23]: 🔔
+        - text: 通知
+      - generic [ref=e24]: 更多
+      - link "🏪 店铺" [ref=e25] [cursor=pointer]:
+        - /url: "#/shops"
+        - generic [ref=e26]: 🏪
+        - text: 店铺
+      - link "🎫 优惠券" [ref=e27] [cursor=pointer]:
+        - /url: "#/vouchers"
+        - generic [ref=e28]: 🎫
+        - text: 优惠券
+      - link "🤖 AI 助手" [ref=e29] [cursor=pointer]:
+        - /url: "#/chat"
+        - generic [ref=e30]: 🤖
+        - text: AI 助手
+    - generic [ref=e32] [cursor=pointer]:
+      - generic [ref=e33]: 👤
+      - generic [ref=e34]: 登录
+  - main [ref=e35]:
+    - generic [ref=e36]:
+      - generic [ref=e37]:
+        - textbox "搜索笔记、话题、用户…" [active] [ref=e38]: 美食
+        - button "搜索" [ref=e39] [cursor=pointer]
+      - generic [ref=e40]:
+        - button "笔记" [ref=e41] [cursor=pointer]
+        - button "话题" [ref=e42] [cursor=pointer]
+        - button "用户" [ref=e43] [cursor=pointer]
+      - generic [ref=e44]:
+        - generic [ref=e46] [cursor=pointer]:
+          - img [ref=e48]
+          - generic [ref=e49]:
+            - heading "#杭州美食# 西湖边的宝藏面馆，一碗不到20块" [level=3] [ref=e50]
+            - paragraph [ref=e51]: 在西湖边发现一家本地人扎堆的面馆！片儿川12块一碗，料超足！杭州美食 面馆推荐 老板是杭州本地人，做了30年的面，汤头浓…
+            - generic [ref=e52]:
+              - generic [ref=e53]: user_A0Me9nGyGA
+              - generic [ref=e54]: ❤️ 256
+        - generic [ref=e56] [cursor=pointer]:
+          - img [ref=e58]
+          - generic [ref=e59]:
+            - heading "无尽浪漫的夜晚丨在万花丛中摇晃着红酒杯🍷品战斧牛排🥩" [level=3] [ref=e60]
+            - paragraph [ref=e61]: 生活就是一半烟火·一半诗意手执烟火谋生活·心怀诗意以谋爱·当然 男朋友给不了的浪漫要学会自己给🍒 无法重来的一生·尽…
+            - generic [ref=e62]:
+              - generic [ref=e63]: 可可今天不吃肉
+              - generic [ref=e64]: ❤️ 1

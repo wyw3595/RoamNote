@@ -1,0 +1,74 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5] [cursor=pointer]:
+      - heading "Convershop" [level=1] [ref=e6]
+      - generic [ref=e7]: 内容社区
+    - navigation [ref=e8]:
+      - link "🏠 发现" [ref=e9] [cursor=pointer]:
+        - /url: "#/"
+        - generic [ref=e10]: 🏠
+        - text: 发现
+      - link "🔍 搜索" [ref=e11] [cursor=pointer]:
+        - /url: "#/search"
+        - generic [ref=e12]: 🔍
+        - text: 搜索
+      - generic [ref=e13]: 内容
+      - link "👥 关注" [ref=e14] [cursor=pointer]:
+        - /url: "#/?tab=follow"
+        - generic [ref=e15]: 👥
+        - text: 关注
+      - link "✨ 推荐" [ref=e16] [cursor=pointer]:
+        - /url: "#/?tab=recommend"
+        - generic [ref=e17]: ✨
+        - text: 推荐
+      - button "✏️ 写笔记" [ref=e18] [cursor=pointer]:
+        - generic [ref=e19]: ✏️
+        - text: 写笔记
+      - link "📁 收藏" [ref=e20] [cursor=pointer]:
+        - /url: "#/collections"
+        - generic [ref=e21]: 📁
+        - text: 收藏
+      - link "🔔 通知" [ref=e22] [cursor=pointer]:
+        - /url: "#/notification"
+        - generic [ref=e23]: 🔔
+        - text: 通知
+      - generic [ref=e24]: 更多
+      - link "🏪 店铺" [ref=e25] [cursor=pointer]:
+        - /url: "#/shops"
+        - generic [ref=e26]: 🏪
+        - text: 店铺
+      - link "🎫 优惠券" [ref=e27] [cursor=pointer]:
+        - /url: "#/vouchers"
+        - generic [ref=e28]: 🎫
+        - text: 优惠券
+      - link "🤖 AI 助手" [ref=e29] [cursor=pointer]:
+        - /url: "#/chat"
+        - generic [ref=e30]: 🤖
+        - text: AI 助手
+    - generic [ref=e32] [cursor=pointer]:
+      - generic [ref=e33]: 👤
+      - generic [ref=e34]: 登录
+  - main [ref=e35]:
+    - generic [ref=e36]:
+      - generic [ref=e37]:
+        - button "🔥 热门" [ref=e38] [cursor=pointer]
+        - button "✨ 推荐" [ref=e39] [cursor=pointer]
+        - button "👥 关注" [ref=e40] [cursor=pointer]
+      - generic [ref=e41]:
+        - generic [ref=e42] [cursor=pointer]: "# 大理攻略"
+        - generic [ref=e43] [cursor=pointer]: "# 杭州美食"
+        - generic [ref=e44] [cursor=pointer]: "# 极简穿搭"
+        - generic [ref=e45] [cursor=pointer]: "# OOTD"
+        - generic [ref=e46] [cursor=pointer]: "# ??"
+        - generic [ref=e47] [cursor=pointer]: "# ????"
+      - generic [ref=e48]:
+        - generic [ref=e49] [cursor=pointer]: 👗 穿搭
+        - generic [ref=e50] [cursor=pointer]: 🍜 美食
+        - generic [ref=e51] [cursor=pointer]: ✈️ 旅行
+        - generic [ref=e52] [cursor=pointer]: 💄 美妆
+        - generic [ref=e53] [cursor=pointer]: 🏠 家居
+        - generic [ref=e54] [cursor=pointer]: 💪 健身
+        - generic [ref=e55] [cursor=pointer]: 📚 读书
+        - generic [ref=e56] [cursor=pointer]: 📷 摄影
+        - generic [ref=e57] [cursor=pointer]: 💻 科技
+        - generic [ref=e58] [cursor=pointer]: 🐱 宠物

@@ -1,0 +1,71 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: roamanote
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://mysql:3306/hmdp?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+
+  redis:
+    lettuce:
+      pool:
+        max-active: 10
+        max-idle: 10
+        min-idle: 1
+        time-between-eviction-runs: 10s
+
+  data:
+    redis:
+      host: redis
+      port: 6379
+      password: 123456
+
+  jackson:
+    default-property-inclusion: non_null
+
+langchain4j:
+  open-ai:
+    api-key: ${DEEPSEEK_API_KEY:sk-d3a06f1b7cec46d3935b792a0bb428ba}
+    base-url: https://api.deepseek.com
+    chat-model:
+      model-name: deepseek-chat
+      temperature: 0.7
+      log-requests: false
+      log-responses: false
+    streaming-chat-model:
+      model-name: deepseek-chat
+      temperature: 0.7
+      log-requests: false
+      log-responses: false
+
+mybatis-plus:
+  type-aliases-package: com.convershop.ai.entity
+
+logging:
+  level:
+    com.convershop.ai: debug
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics
+  endpoint:
+    health:
+      show-details: always
+
+# ========== Elasticsearch ==========
+spring:
+  elasticsearch:
+    uris: http://elasticsearch:9200
+    connection-timeout: 5s
+    socket-timeout: 30s
+
+convershop:
+  elasticsearch:
+    enabled: true

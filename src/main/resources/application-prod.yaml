@@ -2,7 +2,7 @@ server:
   port: 8081
 spring:
   application:
-    name: convershop-ai
+    name: roamanote
   datasource:
     driver-class-name: com.mysql.jdbc.Driver
     url: jdbc:mysql://192.168.150.101:3307/hmdp?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true

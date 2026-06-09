@@ -10,10 +10,11 @@ import com.convershop.ai.service.IBlogService;
 import com.convershop.ai.service.IUserService;
 import com.convershop.ai.utils.SystemConstants;
 import com.convershop.ai.utils.UserHolder;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.web.bind.annotation.*;
 
-import jakarta.annotation.Resource;
 import java.util.List;
 
 import static com.convershop.ai.utils.RedisConstants.BLOG_LIKED_KEY;
@@ -26,14 +27,12 @@ import static com.convershop.ai.utils.RedisConstants.BLOG_LIKED_KEY;
  */
 @RestController
 @RequestMapping("/blog")
+@RequiredArgsConstructor
 public class BlogController {
 
-    @Resource
-    private IBlogService blogService;
-    @Resource
-    private IUserService userService;
-    @Resource
-    private StringRedisTemplate stringRedisTemplate;
+    private final IBlogService blogService;
+    private final IUserService userService;
+    private final StringRedisTemplate stringRedisTemplate;
 
     @GetMapping("/{id}")
     public Result queryBlogById(@PathVariable("id") Long id) {
@@ -41,7 +40,7 @@ public class BlogController {
     }
 
     @PostMapping
-    public Result saveBlog(@RequestBody Blog blog) {
+    public Result saveBlog(@Valid @RequestBody Blog blog) {
         // 获取登录用户
        // UserDTO user = UserHolder.getUser();
       //  blog.setUserId(user.getId());

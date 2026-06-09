@@ -7,10 +7,9 @@ import com.convershop.ai.dto.Result;
 import com.convershop.ai.entity.Shop;
 import com.convershop.ai.service.IShopService;
 import com.convershop.ai.utils.SystemConstants;
-import org.springframework.beans.factory.annotation.Autowired;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
-
-import jakarta.annotation.Resource;
 
 /**
  * <p>
@@ -20,10 +19,10 @@ import jakarta.annotation.Resource;
  */
 @RestController
 @RequestMapping("/shop")
+@RequiredArgsConstructor
 public class ShopController {
 
-    @Resource
-    public IShopService shopService;
+    private final IShopService shopService;
 
     /**
      * 根据id查询商铺信息
@@ -41,7 +40,7 @@ public class ShopController {
      * @return 商铺id
      */
     @PostMapping
-    public Result saveShop(@RequestBody Shop shop) {
+    public Result saveShop(@Valid @RequestBody Shop shop) {
         // 写入数据库
         // 返回店铺id
         return shopService.saveShop(shop);
@@ -53,7 +52,7 @@ public class ShopController {
      * @return 无
      */
     @PutMapping
-    public Result updateShop(@RequestBody Shop shop) {
+    public Result updateShop(@Valid @RequestBody Shop shop) {
         // 写入数据库
       /*  shopService.updateById(shop);*/
         shopService.updateShop(shop);

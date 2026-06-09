@@ -3,7 +3,7 @@ server:
 
 spring:
   application:
-    name: convershop-ai
+    name: roamanote
 
   # ========== 数据库配置（已修正驱动类） ==========
   datasource:
@@ -30,6 +30,12 @@ spring:
       host: localhost
       port: 6379
       password: 123456
+
+  # ========== Elasticsearch ==========
+  elasticsearch:
+    uris: http://localhost:9200
+    connection-timeout: 5s
+    socket-timeout: 30s
 
 # ========== LangChain4j 配置（DeepSeek） ==========
 langchain4j:
@@ -65,3 +71,18 @@ management:
   endpoint:
     health:
       show-details: always               # 可选，方便看详情
+
+# ========== RocketMQ ==========
+rocketmq:
+  name-server: 127.0.0.1:9876
+  producer:
+    group: convershop-producer-group
+    send-message-timeout: 3000
+    retry-times-when-send-failed: 2
+    max-message-size: 4194304
+  dedup:
+    ttl-minutes: 30
+
+convershop:
+  elasticsearch:
+    enabled: true  # 本地 ES 8.15.0

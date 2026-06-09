@@ -1,0 +1,60 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5] [cursor=pointer]:
+      - heading "Convershop" [level=1] [ref=e6]
+      - generic [ref=e7]: 内容社区
+    - navigation [ref=e8]:
+      - link "🏠 发现" [ref=e9] [cursor=pointer]:
+        - /url: "#/"
+        - generic [ref=e10]: 🏠
+        - text: 发现
+      - link "🔍 搜索" [ref=e11] [cursor=pointer]:
+        - /url: "#/search"
+        - generic [ref=e12]: 🔍
+        - text: 搜索
+      - generic [ref=e13]: 内容
+      - link "👥 关注" [ref=e14] [cursor=pointer]:
+        - /url: "#/?tab=follow"
+        - generic [ref=e15]: 👥
+        - text: 关注
+      - link "✨ 推荐" [ref=e16] [cursor=pointer]:
+        - /url: "#/?tab=recommend"
+        - generic [ref=e17]: ✨
+        - text: 推荐
+      - button "✏️ 写笔记" [ref=e18] [cursor=pointer]:
+        - generic [ref=e19]: ✏️
+        - text: 写笔记
+      - link "📁 收藏" [ref=e20] [cursor=pointer]:
+        - /url: "#/collections"
+        - generic [ref=e21]: 📁
+        - text: 收藏
+      - link "🔔 通知" [ref=e22] [cursor=pointer]:
+        - /url: "#/notification"
+        - generic [ref=e23]: 🔔
+        - text: 通知
+      - generic [ref=e24]: 更多
+      - link "🏪 店铺" [ref=e25] [cursor=pointer]:
+        - /url: "#/shops"
+        - generic [ref=e26]: 🏪
+        - text: 店铺
+      - link "🎫 优惠券" [ref=e27] [cursor=pointer]:
+        - /url: "#/vouchers"
+        - generic [ref=e28]: 🎫
+        - text: 优惠券
+      - link "🤖 AI 助手" [ref=e29] [cursor=pointer]:
+        - /url: "#/chat"
+        - generic [ref=e30]: 🤖
+        - text: AI 助手
+    - generic [ref=e32] [cursor=pointer]:
+      - generic [ref=e33]: "?"
+      - generic [ref=e35]: 退出
+  - main [ref=e36]:
+    - generic [ref=e37]:
+      - generic [ref=e38]:
+        - button "🔥 热门" [ref=e39] [cursor=pointer]
+        - button "✨ 推荐" [ref=e40] [cursor=pointer]
+        - button "👥 关注" [ref=e41] [cursor=pointer]
+      - generic [ref=e42]:
+        - generic [ref=e43]: 📝
+        - paragraph [ref=e44]: 暂无笔记
+      - button "加载更多" [ref=e46] [cursor=pointer]

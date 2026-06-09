@@ -1,5 +1,6 @@
 package com.convershop.ai.controller;
 
+import com.convershop.ai.annotation.RateLimit;
 import com.convershop.ai.service.AiAssistant;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -19,6 +20,7 @@ public class AiChatClient {
         return aiAssistant.chat("default", question);
     }
 
+    @RateLimit(key = "ai:chat", rate = 3, interval = 60, message = "AI 正在忙，请 1 分钟后重试")
     @GetMapping(value = "/chat/stream", produces = "text/event-stream")
     public Flux<String> chatStream(@RequestParam String question) {
         return Flux.create(sink -> {

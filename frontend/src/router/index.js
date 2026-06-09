@@ -7,16 +7,53 @@ const routes = [
     component: () => import('../views/Login.vue'),
     meta: { noSidebar: true },
   },
+  // === 内容社区（主流程）===
   {
     path: '/',
-    name: 'Home',
-    component: () => import('../views/Home.vue'),
+    name: 'Discover',
+    component: () => import('../views/Discover.vue'),
   },
   {
-    path: '/chat',
-    name: 'Chat',
-    component: () => import('../views/Chat.vue'),
+    path: '/note/create',
+    name: 'NoteCreate',
+    component: () => import('../views/NoteCreate.vue'),
   },
+  {
+    path: '/note/:id/edit',
+    name: 'NoteEdit',
+    component: () => import('../views/NoteEdit.vue'),
+  },
+  {
+    path: '/note/:id',
+    name: 'NoteDetail',
+    component: () => import('../views/NoteDetail.vue'),
+  },
+  {
+    path: '/search',
+    name: 'Search',
+    component: () => import('../views/SearchPage.vue'),
+  },
+  {
+    path: '/topic/:id',
+    name: 'TopicPage',
+    component: () => import('../views/TopicPage.vue'),
+  },
+  {
+    path: '/notification',
+    name: 'Notification',
+    component: () => import('../views/NotificationPage.vue'),
+  },
+  {
+    path: '/collections',
+    name: 'Collections',
+    component: () => import('../views/Collections.vue'),
+  },
+  {
+    path: '/user/:id',
+    name: 'UserProfile',
+    component: () => import('../views/UserProfile.vue'),
+  },
+  // === 兼容旧路由 ===
   {
     path: '/shops',
     name: 'ShopList',
@@ -36,6 +73,11 @@ const routes = [
     path: '/seckill',
     name: 'Seckill',
     component: () => import('../views/Seckill.vue'),
+  },
+  {
+    path: '/chat',
+    name: 'Chat',
+    component: () => import('../views/Chat.vue'),
   },
   {
     path: '/blogs',

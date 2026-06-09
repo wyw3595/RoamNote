@@ -1,9 +1,9 @@
 <template>
   <div class="login-page">
-    <div class="login-card">
+    <div class="login-card card">
       <div class="login-header">
-        <h1 class="gradient-text">Convershop-AI</h1>
-        <p>智能生活服务平台</p>
+        <h1>漫记</h1>
+        <p>RoamNote · 发现美好生活</p>
       </div>
 
       <div v-if="!token" class="login-form">
@@ -22,7 +22,7 @@
           <div class="code-row">
             <input
               v-model="code"
-              placeholder="请输入6位验证码"
+              placeholder="6位验证码"
               maxlength="6"
               @keydown.enter="login"
             />
@@ -31,7 +31,7 @@
               :disabled="countdown > 0 || !phoneValid"
               @click="sendCode"
             >
-              {{ countdown > 0 ? `${countdown}s 后重发` : '获取验证码' }}
+              {{ countdown > 0 ? `${countdown}s` : '获取验证码' }}
             </button>
           </div>
         </div>
@@ -41,17 +41,16 @@
         </button>
 
         <div class="login-tip">
-          未注册手机号将自动创建账号 · 演示环境：验证码打印在服务端控制台
+          未注册手机号自动创建账号 · 演示环境验证码打印在服务端控制台
         </div>
       </div>
 
       <div v-else class="logged-in">
-        <div class="avatar">{{ userInfo.nickName?.charAt(0) || '👤' }}</div>
-        <h3>{{ userInfo.nickName || userInfo.phone }}</h3>
-        <p class="user-phone">{{ userInfo.phone }}</p>
-        <button class="btn-secondary logout-btn" @click="doLogout">退出登录</button>
+        <div class="avatar" :style="{ background: avatarBg }">{{ userInfo.nickName?.charAt(0) || '👤' }}</div>
+        <h3>{{ userInfo.nickName || '已登录' }}</h3>
+        <button class="btn-secondary logout-btn" @click="doLogout" style="width:100%;">退出登录</button>
         <button class="btn-primary" style="margin-top:12px;width:100%;" @click="$router.push('/')">
-          进入平台 →
+          进入首页 →
         </button>
       </div>
     </div>
@@ -69,6 +68,8 @@ const code = ref('')
 const countdown = ref(0)
 const token = ref(localStorage.getItem('token') || '')
 const userInfo = ref({})
+const colors = ['#e74c3c','#e67e22','#2ecc71','#3498db','#9b59b6','#1abc9c']
+const avatarBg = computed(() => colors[(userInfo.value?.nickName?.length || 0) % colors.length])
 
 const phoneValid = computed(() => /^1[3-9]\d{9}$/.test(phone.value))
 const canLogin = computed(() => phoneValid.value && code.value.length === 6)
@@ -84,7 +85,7 @@ async function sendCode() {
       countdown.value--
       if (countdown.value <= 0) clearInterval(timer)
     }, 1000)
-    ElMessage.success('验证码已发送，请查看控制台输出')
+    ElMessage.success('验证码已发送')
   } catch {
     ElMessage.error('发送失败')
   }
@@ -95,16 +96,15 @@ async function login() {
   try {
     const res = await request.post('/user/login', { phone: phone.value, code: code.value })
     if (res?.data) {
-      const t = res.data
-      localStorage.setItem('token', t)
+      localStorage.setItem('token', res.data)
       localStorage.setItem('token_time', Date.now())
-      token.value = t
+      token.value = res.data
       ElMessage.success('登录成功')
     } else {
       ElMessage.error(res?.errorMsg || '登录失败')
     }
   } catch {
-    ElMessage.error('登录失败，请重试')
+    ElMessage.error('登录失败')
   }
 }
 
@@ -118,8 +118,7 @@ function doLogout() {
 
 onMounted(() => {
   if (token.value) {
-    // 简单解码一下token中的用户信息（后端存的是hash结构，这里做不了完整解析，仅展示）
-    userInfo.value = { nickName: '已登录用户', phone: phone.value || '' }
+    userInfo.value = { nickName: '已登录用户' }
   }
 })
 </script>
@@ -134,12 +133,9 @@ onMounted(() => {
 }
 
 .login-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 48px 40px;
-  width: 420px;
+  width: 400px;
   max-width: 100%;
+  padding: 48px 40px;
 }
 
 .login-header {
@@ -149,6 +145,9 @@ onMounted(() => {
 
 .login-header h1 {
   font-size: 28px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.5px;
 }
 
 .login-header p {
@@ -164,7 +163,7 @@ onMounted(() => {
 .form-group label {
   display: block;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text-secondary);
   margin-bottom: 8px;
 }
@@ -190,34 +189,10 @@ onMounted(() => {
   display: flex;
   gap: 12px;
 }
+.code-row input { flex: 1; }
+.code-btn { white-space: nowrap; font-size: 13px; padding: 10px 14px; height: 48px; }
 
-.code-row input {
-  flex: 1;
-}
-
-.code-btn {
-  white-space: nowrap;
-  font-size: 13px;
-  padding: 10px 16px;
-  height: 48px;
-}
-
-.code-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.login-btn {
-  width: 100%;
-  padding: 14px;
-  font-size: 16px;
-  margin-top: 8px;
-}
-
-.login-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
+.login-btn { width: 100%; padding: 14px; font-size: 16px; margin-top: 8px; }
 
 .login-tip {
   margin-top: 16px;
@@ -227,15 +202,11 @@ onMounted(() => {
   line-height: 1.6;
 }
 
-.logged-in {
-  text-align: center;
-}
+.logged-in { text-align: center; }
 
 .avatar {
-  width: 72px;
-  height: 72px;
+  width: 72px; height: 72px;
   border-radius: 50%;
-  background: var(--gradient-1);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -244,18 +215,5 @@ onMounted(() => {
   margin: 0 auto 16px;
 }
 
-.logged-in h3 {
-  font-size: 18px;
-  margin-bottom: 4px;
-}
-
-.user-phone {
-  color: var(--text-muted);
-  font-size: 13px;
-  margin-bottom: 20px;
-}
-
-.logout-btn {
-  width: 100%;
-}
+.logged-in h3 { font-size: 18px; margin-bottom: 20px; }
 </style>

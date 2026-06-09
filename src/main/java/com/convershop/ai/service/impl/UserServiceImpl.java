@@ -11,42 +11,27 @@ import com.convershop.ai.dto.UserDTO;
 import com.convershop.ai.entity.User;
 import com.convershop.ai.mapper.UserMapper;
 import com.convershop.ai.service.IUserService;
-import com.convershop.ai.utils.RedisConstants;
 import com.convershop.ai.utils.RegexUtils;
 import com.convershop.ai.utils.UserHolder;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.BeanUtils;
-import org.springframework.context.annotation.Bean;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 
-import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpSession;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Map;
-import java.util.Random;
 import java.util.concurrent.TimeUnit;
 
-import static cn.hutool.http.ContentType.JSON;
 import static com.convershop.ai.utils.RedisConstants.*;
 
-/**
- * <p>
- * 服务实现类
- * </p>
- *
- */
 @Service
+@RequiredArgsConstructor
 public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IUserService {
 
     private final UserMapper userMapper;
-    @Resource
-    private StringRedisTemplate stringRedisTemplate;
-
-
-    public UserServiceImpl(UserMapper userMapper) {
-        this.userMapper = userMapper;
-    }
+    private final StringRedisTemplate stringRedisTemplate;
 
     @Override
     public void senCode(String phone, HttpSession session) {

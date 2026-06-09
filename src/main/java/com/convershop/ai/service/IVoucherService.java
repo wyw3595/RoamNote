@@ -17,4 +17,7 @@ public interface IVoucherService extends IService<Voucher> {
     void addSeckillVoucher(Voucher voucher);
 
     Result seckillVoucher(Long voucherId);
+
+    /** 查询秒杀结果（轮询接口） */
+    Result querySeckillResult(Long voucherId);
 }

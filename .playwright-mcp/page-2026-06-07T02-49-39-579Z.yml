@@ -1,0 +1,138 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5] [cursor=pointer]:
+      - heading "Convershop" [level=1] [ref=e6]
+      - generic [ref=e7]: 内容社区
+    - navigation [ref=e8]:
+      - link "🏠 发现" [ref=e9] [cursor=pointer]:
+        - /url: "#/"
+        - generic [ref=e10]: 🏠
+        - text: 发现
+      - link "🔍 搜索" [ref=e11] [cursor=pointer]:
+        - /url: "#/search"
+        - generic [ref=e12]: 🔍
+        - text: 搜索
+      - generic [ref=e13]: 内容
+      - link "👥 关注" [ref=e14] [cursor=pointer]:
+        - /url: "#/?tab=follow"
+        - generic [ref=e15]: 👥
+        - text: 关注
+      - link "✨ 推荐" [ref=e16] [cursor=pointer]:
+        - /url: "#/?tab=recommend"
+        - generic [ref=e17]: ✨
+        - text: 推荐
+      - button "✏️ 写笔记" [ref=e18] [cursor=pointer]:
+        - generic [ref=e19]: ✏️
+        - text: 写笔记
+      - link "📁 收藏" [ref=e20] [cursor=pointer]:
+        - /url: "#/collections"
+        - generic [ref=e21]: 📁
+        - text: 收藏
+      - link "🔔 通知" [ref=e22] [cursor=pointer]:
+        - /url: "#/notification"
+        - generic [ref=e23]: 🔔
+        - text: 通知
+      - generic [ref=e24]: 更多
+      - link "🏪 店铺" [ref=e25] [cursor=pointer]:
+        - /url: "#/shops"
+        - generic [ref=e26]: 🏪
+        - text: 店铺
+      - link "🎫 优惠券" [ref=e27] [cursor=pointer]:
+        - /url: "#/vouchers"
+        - generic [ref=e28]: 🎫
+        - text: 优惠券
+      - link "🤖 AI 助手" [ref=e29] [cursor=pointer]:
+        - /url: "#/chat"
+        - generic [ref=e30]: 🤖
+        - text: AI 助手
+    - generic [ref=e32] [cursor=pointer]:
+      - generic [ref=e33]: 👤
+      - generic [ref=e34]: 登录
+  - main [ref=e35]:
+    - generic [ref=e36]:
+      - generic [ref=e37]:
+        - button "🔥 热门" [ref=e38] [cursor=pointer]
+        - button "✨ 推荐" [ref=e39] [cursor=pointer]
+        - button "👥 关注" [ref=e40] [cursor=pointer]
+      - generic [ref=e41]:
+        - generic [ref=e42] [cursor=pointer]: "# 大理攻略"
+        - generic [ref=e43] [cursor=pointer]: "# 杭州美食"
+        - generic [ref=e44] [cursor=pointer]: "# 极简穿搭"
+        - generic [ref=e45] [cursor=pointer]: "# OOTD"
+        - generic [ref=e46] [cursor=pointer]: "# ??"
+        - generic [ref=e47] [cursor=pointer]: "# ????"
+      - generic [ref=e48]:
+        - generic [ref=e49] [cursor=pointer]: 👗 穿搭
+        - generic [ref=e50] [cursor=pointer]: 🍜 美食
+        - generic [ref=e51] [cursor=pointer]: ✈️ 旅行
+        - generic [ref=e52] [cursor=pointer]: 💄 美妆
+        - generic [ref=e53] [cursor=pointer]: 🏠 家居
+        - generic [ref=e54] [cursor=pointer]: 💪 健身
+        - generic [ref=e55] [cursor=pointer]: 📚 读书
+        - generic [ref=e56] [cursor=pointer]: 📷 摄影
+        - generic [ref=e57] [cursor=pointer]: 💻 科技
+        - generic [ref=e58] [cursor=pointer]: 🐱 宠物
+      - generic [ref=e63]:
+        - generic [ref=e64]:
+          - generic [ref=e65] [cursor=pointer]:
+            - img [ref=e67]
+            - generic [ref=e68]:
+              - heading "#极光之旅# 去挪威追极光的超详细攻略" [level=3] [ref=e69]
+              - paragraph [ref=e70]: 人生梦想达成——看到了极光！极光之旅 挪威 特罗姆瑟是最佳观测点，9月到3月都能看到。一定要报极光团（当地向导知道哪里云少）。相机参数：ISO1600-3200…
+              - generic [ref=e74]: ❤️ 987
+          - generic [ref=e75] [cursor=pointer]:
+            - img [ref=e77]
+            - generic [ref=e78]:
+              - heading "#房车旅行# 租房车游新西兰是一种什么体验" [level=3] [ref=e79]
+              - paragraph [ref=e80]: 租了一辆房车环游新西兰南岛！房车旅行 新西兰 10天环岛，每天在不同地方醒来：湖边、雪山脚下、星空下。房车租金800/天，营地免费或很便宜。一生必体验一次！
+              - generic [ref=e84]: ❤️ 987
+          - generic [ref=e85] [cursor=pointer]:
+            - img [ref=e87]
+            - generic [ref=e88]:
+              - heading "#流浪猫救助# 小区里的流浪猫，我喂了三年" [level=3] [ref=e89]
+              - paragraph [ref=e90]: 小区里有5只流浪猫，我已经坚持喂了三年。流浪猫救助 TNR 去年开始做TNR（诱捕-绝育-放归），已经绝育了12只猫。希望能有更多人关注流浪动物！
+              - generic [ref=e94]: ❤️ 987
+          - generic [ref=e95] [cursor=pointer]:
+            - img [ref=e97]
+            - generic [ref=e98]:
+              - heading "#萌宠日常# 养了一只布偶猫，每天都在被治愈" [level=3] [ref=e99]
+              - paragraph [ref=e100]: 三个月前接了一只布偶回家，彻底沦陷了。萌宠日常 布偶猫 每天早上用爪子拍拍我的脸叫起床，下班回家就在门口等我。养猫真的太太太治愈了！
+              - generic [ref=e104]: ❤️ 890
+          - generic [ref=e105] [cursor=pointer]:
+            - img [ref=e107]
+            - generic [ref=e108]:
+              - heading "#米其林体验# 上海Ultraviolet沉浸式晚餐" [level=3] [ref=e109]
+              - paragraph [ref=e110]: 终于打卡了传说中的UV！米其林体验 Ultraviolet 人均5000+的沉浸式晚餐，每道菜都配合不同的光影、音乐、气味。22道菜吃了4个小时，不是吃饭而是一…
+              - generic [ref=e114]: ❤️ 789
+        - generic [ref=e115]:
+          - generic [ref=e116] [cursor=pointer]:
+            - img [ref=e118]
+            - generic [ref=e119]:
+              - heading "#尼泊尔徒步# ABC环线徒步攻略" [level=3] [ref=e120]
+              - paragraph [ref=e121]: 完成了安娜普尔纳大本营徒步！尼泊尔徒步 ABC 7天6晚，每天徒步6-8小时。沿途的雪山、河谷、森林太壮观了！不需要专业登山经验，但要提前锻炼体能。花费：向导+…
+              - generic [ref=e125]: ❤️ 987
+          - generic [ref=e126] [cursor=pointer]:
+            - img [ref=e128]
+            - generic [ref=e129]:
+              - heading "#火车旅行# 坐绿皮火车横穿中国" [level=3] [ref=e130]
+              - paragraph [ref=e131]: 花了一个月坐火车旅行中国。火车旅行 绿皮火车 路线：上海→西安→兰州→西宁→拉萨→成都→重庆→武汉→上海。最喜欢青藏线段，穿越可可西里的时候看到了藏羚羊！
+              - generic [ref=e135]: ❤️ 987
+          - generic [ref=e136] [cursor=pointer]:
+            - img [ref=e138]
+            - generic [ref=e139]:
+              - heading "#独立开发# 一个人做出月入过万的产品" [level=3] [ref=e140]
+              - paragraph [ref=e141]: 副业做了一款SaaS工具，月收入突破1万。独立开发 副业 技术栈：Next.js+Supabase+Stripe。从idea到上线花了3个月，现在有200+付费…
+              - generic [ref=e145]: ❤️ 987
+          - generic [ref=e146] [cursor=pointer]:
+            - img [ref=e148]
+            - generic [ref=e149]:
+              - heading "#徒步旅行# 雨崩徒步：天堂在左，雨崩在右" [level=3] [ref=e150]
+              - paragraph [ref=e151]: 完成了心心念念的雨崩徒步！徒步旅行 雨崩 三天两夜，从飞来寺到冰湖再到神瀑。海拔4000+，每走一步都在喘，但眼前的雪山真的美到想哭。一生必去！
+              - generic [ref=e155]: ❤️ 834
+          - generic [ref=e156] [cursor=pointer]:
+            - img [ref=e158]
+            - generic [ref=e159]:
+              - heading "#老房子改造# 30年房龄老破小逆袭" [level=3] [ref=e160]
+              - paragraph [ref=e161]: 花了半年把一套80年代的老房子改造成北欧风。老房子改造 旧房翻新 最大的工程是水电重做+墙体刷新+地板更换。厨房和卫生间是花钱最多的（共花了8万），但效果太值了…
+              - generic [ref=e165]: ❤️ 789
+      - button "加载更多" [ref=e167] [cursor=pointer]

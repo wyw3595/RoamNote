@@ -3,20 +3,23 @@ package com.convershop.ai.tools;
 import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.convershop.ai.entity.Shop;
+import com.convershop.ai.entity.ShopType;
 import com.convershop.ai.service.IShopService;
-import jakarta.annotation.Resource;
+import com.convershop.ai.service.IShopTypeService;
 import dev.langchain4j.agent.tool.Tool;
 import dev.langchain4j.agent.tool.P;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
 @Component
+@RequiredArgsConstructor
 public class ShopTools {
 
-    @Resource
-    private IShopService shopService;
+    private final IShopService shopService;
+    private final IShopTypeService shopTypeService;
 
     @Tool("根据关键词或分类搜索店铺。keyword: 店铺名称关键词；category: 店铺分类")
     public String searchShop(
@@ -30,18 +33,14 @@ public class ShopTools {
         }
 
         if (StrUtil.isNotBlank(category)) {
-            if (category.contains("美食")) {
-                wrapper.eq(Shop::getTypeId, 1);
-            } else if (category.contains("KTV")) {
-                wrapper.eq(Shop::getTypeId, 2);
-            } else if (category.contains("美发")) {
-                wrapper.eq(Shop::getTypeId, 3);
-            } else if (category.contains("健身")) {
-                wrapper.eq(Shop::getTypeId, 4);
-            } else if (category.contains("足疗")) {
-                wrapper.eq(Shop::getTypeId, 5);
-            } else if (category.contains("SPA")) {
-                wrapper.eq(Shop::getTypeId, 6);
+            List<ShopType> typeList = shopTypeService.list();
+            List<Long> matchedIds = typeList.stream()
+                    .filter(t -> category.contains(t.getName()))
+                    .map(ShopType::getId)
+                    .collect(Collectors.toList());
+
+            if (!matchedIds.isEmpty()) {
+                wrapper.in(Shop::getTypeId, matchedIds);
             }
         }
 
